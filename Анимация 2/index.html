@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Неоновая реклама</title>
+
+  <style>
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #050510;
+      font-family: Arial, sans-serif;
+    }
+
+    .neon-ad {
+      position: relative;
+      width: 400px;
+      height: 300px;
+      background: #0a0a1a;
+      border-radius: 20px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      overflow: hidden;
+
+      box-shadow: 0 0 50px rgba(100, 255, 200, 0.2);
+
+      margin: 50px auto;
+    }
+
+    /* Неоновая рамка */
+    .neon-border {
+      position: absolute;
+
+      top: 5px;
+      left: 5px;
+      right: 5px;
+      bottom: 5px;
+
+      border: 2px solid #0ff;
+      border-radius: 18px;
+
+      opacity: 0;
+
+      animation: neonGlow 2s ease-in-out infinite alternate;
+    }
+
+    /* Заголовок */
+    .neon-text {
+      color: #0ff;
+      font-size: 28px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+
+      margin-bottom: 10px;
+
+      text-shadow:
+        0 0 10px #0ff,
+        0 0 20px #0ff,
+        0 0 30px #0ff;
+
+      animation: flicker 3s infinite;
+
+      z-index: 2;
+    }
+
+    /* Скидка */
+    .discount {
+      color: #f0f;
+      font-size: 22px;
+      font-weight: bold;
+
+      margin-bottom: 30px;
+
+      text-shadow:
+        0 0 10px #f0f,
+        0 0 20px #f0f;
+
+      opacity: 0;
+      transform: translateY(20px);
+
+      animation: slideIn 1.5s forwards 0.5s;
+
+      z-index: 2;
+    }
+
+    /* Вспышка света */
+    .flash-light {
+      position: absolute;
+
+      top: -50%;
+      left: -50%;
+
+      width: 200%;
+      height: 200%;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.3),
+        transparent
+      );
+
+      transform: rotate(45deg);
+
+      animation: flash 3s infinite 1s;
+    }
+
+    /* Кнопка */
+    .neon-button {
+      background: transparent;
+      color: #0ff;
+
+      border: 2px solid #0ff;
+
+      padding: 12px 30px;
+      font-size: 16px;
+
+      border-radius: 30px;
+
+      cursor: pointer;
+
+      transition: all 0.3s ease;
+
+      position: relative;
+      overflow: hidden;
+
+      z-index: 2;
+    }
+
+    /* Подсветка кнопки */
+    .neon-button::after {
+      content: '';
+
+      position: absolute;
+      top: 0;
+      left: -100%;
+
+      width: 100%;
+      height: 100%;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0,255,255,0.4),
+        transparent
+      );
+
+      transition: left 0.7s;
+    }
+
+    /* Эффект наведения */
+    .neon-button:hover {
+      color: white;
+
+      box-shadow: 0 0 15px #0ff;
+
+      background: rgba(0,255,255,0.1);
+    }
+
+    .neon-button:hover::after {
+      left: 100%;
+    }
+
+    /* АНИМАЦИИ */
+
+    /* Неоновое свечение */
+    @keyframes neonGlow {
+
+      from {
+        opacity: 0.3;
+        box-shadow: 0 0 10px #0ff;
+      }
+
+      to {
+        opacity: 1;
+        box-shadow:
+          0 0 30px #0ff,
+          0 0 60px #0ff;
+      }
+    }
+
+    /* Мерцание текста */
+    @keyframes flicker {
+
+      0%, 100% {
+        text-shadow:
+          0 0 10px #0ff,
+          0 0 20px #0ff,
+          0 0 30px #0ff,
+          0 0 40px #0ff;
+      }
+
+      50% {
+        text-shadow:
+          0 0 5px #0ff,
+          0 0 15px #0ff,
+          0 0 25px #0ff;
+      }
+
+      70% {
+        text-shadow:
+          0 0 15px #0ff,
+          0 0 25px #0ff,
+          0 0 35px #0ff;
+      }
+    }
+
+    /* Появление скидки */
+    @keyframes slideIn {
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Вспышка света */
+    @keyframes flash {
+
+      0% {
+        transform: translateX(-100%) rotate(45deg);
+      }
+
+      50% {
+        transform: translateX(100%) rotate(45deg);
+      }
+
+      100% {
+        transform: translateX(100%) rotate(45deg);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="neon-ad">
+
+    <div class="neon-border"></div>
+
+    <h1 class="neon-text">
+      ЛЕТНЯЯ РАСПРОДАЖА!
+    </h1>
+
+    <p class="discount">
+      СКИДКА ДО 70%
+    </p>
+
+    <div class="flash-light"></div>
+
+    <button class="neon-button">
+      УЗНАТЬ ПОДРОБНЕЕ
+    </button>
+
+  </div>
+
+</body>
+</html>
